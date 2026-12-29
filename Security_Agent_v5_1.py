@@ -170,7 +170,7 @@ def pdf_report(rows,folder,meta):
         story.append(Paragraph('<link href="#report_top" color="#1768A4">&#8593; Başa dön / Bulgu dizini</link>',styles['small']))
         story.append(card)
     def footer(c,d):
-        c.saveState();c.setFont('BodyTR',8);c.setFillColor(navy);c.line(45,40,A4[0]-45,40);c.drawString(45,26,'Security Assessment Agent | Yetkili güvenlik değerlendirmesi');c.drawRightString(A4[0]-45,26,'Sayfa '+str(d.page));c.restoreState()
+        c.saveState();c.setFont('BodyTR',8);c.setFillColor(navy);c.line(45,40,A4[0]-45,40);c.drawString(45,26,'IIS Security Agent | Yetkili güvenlik değerlendirmesi');c.drawRightString(A4[0]-45,26,'Sayfa '+str(d.page));c.restoreState()
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
 
 def write_reports(rows,folder,meta):
@@ -183,7 +183,7 @@ def write_reports(rows,folder,meta):
     css='body{font:15px Segoe UI,Arial;background:#edf3f8;color:#22384b;max-width:980px;margin:30px auto;padding:12px}article{background:white;border-left:5px solid #236ca3;padding:20px;margin:16px 0;border-radius:8px;box-shadow:0 2px 8px #ddd}p{overflow-wrap:anywhere}h1{color:#183b5a}'
     cards=[]
     for r in rows:cards.append('<article><h2>'+html.escape(r['Bulgu'])+' | '+html.escape(r['Önem'])+'</h2>'+''.join('<p><b>'+html.escape(k)+':</b> '+html.escape(str(v))+'</p>' for k,v in r.items())+'</article>')
-    (folder/'rapor.html').write_text('<!doctype html><html lang="tr"><meta charset="utf-8"><style>'+css+'</style><h1>Güvenlik Değerlendirmesi</h1><p>'+html.escape(meta['status'])+'</p>'+''.join(cards)+'</html>',encoding='utf-8')
+    (folder/'rapor.html').write_text('<!doctype html><html lang="tr"><meta charset="utf-8"><style>'+css+'</style><h1>IIS Güvenlik Değerlendirmesi</h1><p>'+html.escape(meta['status'])+'</p>'+''.join(cards)+'</html>',encoding='utf-8')
     pdf_report(rows,folder,meta)
 
 class App:
